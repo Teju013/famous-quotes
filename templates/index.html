@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Famous Quotes Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <p class="eyebrow">Curated Anthology</p>
+        <span id="total-badge" class="total-badge">100 Quotes</span>
+      </div>
+      <h1>Words Worth Remembering</h1>
+      <p class="subtitle">
+        Discover a random quote from 100 well-known thinkers, or filter by author and category.
+      </p>
+    </header>
+
+    <main>
+      <section class="quote-stage" aria-live="polite" aria-atomic="true">
+        <article id="quote-card" class="quote-card">
+          <div id="quote-categories" class="quote-categories"></div>
+          <blockquote id="quote-text" class="quote-text">Loading quote...</blockquote>
+          <footer class="quote-footer">
+            <cite id="quote-author" class="quote-author"></cite>
+            <span id="pool-indicator" class="pool-indicator"></span>
+          </footer>
+        </article>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No quotes match your current filters.</p>
+          <p class="empty-hint">Try broadening the author search or clearing selected categories.</p>
+          <button id="empty-reset-btn" type="button" class="btn btn-primary">Reset Filters</button>
+        </div>
+
+        <div class="quote-actions">
+          <button id="random-btn" type="button" class="btn btn-primary">
+            New Random Quote
+          </button>
+          <button id="copy-btn" type="button" class="btn btn-secondary">
+            Copy Quote
+          </button>
+        </div>
+      </section>
+
+      <section class="filters-panel" aria-label="Search and filter quotes">
+        <div class="author-search-group">
+          <label for="author-input" class="filter-label">Search by Author</label>
+          <div class="input-wrapper">
+            <input
+              id="author-input"
+              type="text"
+              list="author-suggestions"
+              placeholder="e.g., Einstein, Maya Angelou, Socrates..."
+              autocomplete="off"
+            >
+            <button
+              id="clear-author-btn"
+              type="button"
+              class="clear-input-btn"
+              aria-label="Clear author search"
+              hidden
+            >&times;</button>
+          </div>
+          <datalist id="author-suggestions"></datalist>
+        </div>
+
+        <div class="categories-group">
+          <div class="categories-header">
+            <span class="filter-label">Filter by Categories</span>
+            <button id="reset-filters-btn" type="button" class="text-btn" hidden>
+              Reset all filters
+            </button>
+          </div>
+          <div id="category-chips" class="category-chips" role="group" aria-label="Quote categories"></div>
+        </div>
+      </section>
+
+      <section id="results-section" class="results-section" aria-label="Matching quotes">
+        <div class="results-header">
+          <h2 id="results-heading">Matching Quotes</h2>
+          <span id="results-count" class="results-count"></span>
+        </div>
+        <ul id="results-list" class="results-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
